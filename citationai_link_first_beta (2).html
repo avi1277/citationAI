@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CitationAI — Link-first beta</title>
+<style>
+:root{--bg:#f8f8f5;--paper:#fff;--ink:#1d2822;--muted:#66736b;--line:#dfe5df;--green:#245b45;--pale:#eaf2eb;--lime:#d8f477;--gold:#fff2cf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border-radius:9px;padding:10px 14px;font-weight:700;border:1px solid var(--line);background:white;color:var(--ink)}button:hover{filter:brightness(.98)}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:1120px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:11px;align-items:center;font-size:19px;font-weight:850;letter-spacing:-.6px}.logo{width:36px;height:36px;border-radius:11px;background:var(--lime);display:grid;place-items:center;color:var(--green);font-weight:900;font-size:20px}.badge{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:99px}.hero{padding:35px 0 24px}.kicker{color:var(--green);font-size:11px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.04;letter-spacing:-2px;margin:9px 0 12px;max-width:720px}.hero p{color:var(--muted);font-size:16px;max-width:720px;margin:0}.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.step{font-size:12px;background:#eef0eb;padding:6px 10px;border-radius:99px;color:#47564c}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.88fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 32px #24372a0a}.panelhead{padding:17px 20px;border-bottom:1px solid #edf0eb;display:flex;justify-content:space-between;align-items:center}.panelhead h2{font-size:16px;margin:0}.panelbody{padding:20px}.sectionnum{background:var(--pale);color:var(--green);font-weight:850;font-size:11px;border-radius:7px;padding:5px 7px}.field{margin-bottom:17px}.field label{display:flex;justify-content:space-between;gap:8px;font-weight:750;font-size:13px;margin-bottom:7px}.hint{font-size:11px;color:var(--muted);font-weight:450}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #d7dfd7;background:#fcfdfb;border-radius:9px;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:#76a387;box-shadow:0 0 0 3px #e2eee5}.field textarea{min-height:72px;resize:vertical}.urlfield{font-size:14px}.urlhint{font-size:12px;color:var(--muted);margin-top:7px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.togglelist{display:grid;gap:8px}.toggle{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:12px}.toggle input{margin-top:4px;accent-color:var(--green)}.toggle strong{display:block;font-size:13px}.toggle span{color:var(--muted)}.subhead{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:850;margin:22px 0 12px}.actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:20px}.previewtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.previewtop h2{margin:0;font-size:17px}.status{font-size:11px;color:var(--green);font-weight:800;display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:#62a57b}.citationbox{border:1px solid var(--line);border-radius:12px;overflow:hidden}.citationhead{padding:15px;background:#eff5ef;border-bottom:1px solid var(--line)}.citationhead .smallcaps{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:850;color:var(--green)}.citationhead h3{font-size:16px;line-height:1.3;margin:5px 0}.citationhead p{margin:0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.citationpart{padding:16px;border-bottom:1px solid #edf0ec}.citationpart:last-child{border-bottom:0}.citationpart h4{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0 0 9px}.cite{font-family:Georgia,serif;line-height:1.7;font-size:15px;overflow-wrap:anywhere}.inline{font-family:system-ui,sans-serif;background:var(--pale);color:var(--green);padding:4px 7px;border-radius:5px;font-size:13px;font-weight:750}.mini-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.mini-actions button{font-size:12px;padding:8px 10px}.provenance{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:15px}.provenance h3{margin:0 0 5px;font-size:14px}.provenance p{font-size:12px;color:var(--muted);margin:0 0 12px}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pitem{background:#f7f9f5;border:1px solid #edf0eb;border-radius:8px;padding:10px}.pitem label{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.pitem strong{font-size:12px;display:block}.notice{margin-top:14px;background:var(--gold);padding:11px 12px;border-radius:9px;color:#71551a;font-size:12px}.footnote{margin-top:24px;padding:16px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:11px 16px;background:#1d2822;color:white;border-radius:9px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}.hidden{display:none!important}
+@media(max-width:800px){.app{padding:16px}.layout{grid-template-columns:1fr}.hero{padding-top:28px}.hero h1{letter-spacing:-1.2px}.footnote{display:block}.footnote span{display:block;margin:5px 0}}@media(max-width:460px){.grid2,.pgrid{grid-template-columns:1fr}.top .badge{display:none}.panelbody{padding:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">C</div><span>CitationAI</span><span class="badge">Beta concept</span></div><button id="reset">Reset</button></header>
+<section class="hero"><div class="kicker">Cite the conversation, preserve the context</div><h1>Turn an AI conversation into a research citation.</h1><p>Start with a share link, choose your citation style, and build a reference. Then review a compact provenance record so readers can see what is documented and what remains unknown.</p><div class="steps"><span class="step">01 · Paste a link</span><span class="step">02 · Choose a style</span><span class="step">03 · Build citation</span><span class="step">04 · Review provenance</span></div></section>
+<div class="layout">
+<section class="panel">
+<div class="panelhead"><h2>Build your citation</h2><span class="sectionnum">01 / INPUT</span></div>
+<div class="panelbody">
+<div class="field"><label for="url">Conversation or artifact URL <span class="hint">Start here</span></label><input class="urlfield" id="url" type="url" placeholder="https://chatgpt.com/share/…"><div class="urlhint" id="urlhint">Paste a shareable conversation link, or a link to a hosted copy. The link is used as the reference destination.</div></div>
+<div class="field"><label for="style">Citation style</label><select id="style"><option value="APA 7th">APA 7th edition</option><option value="MLA 9th">MLA 9th edition</option><option value="Harvard">Harvard</option><option value="Chicago">Chicago</option><option value="IEEE">IEEE</option></select></div>
+<div class="subhead">Citation information <span class="hint">Include only fields you want to cite</span></div>
+<div class="togglelist">
+<label class="toggle"><input type="checkbox" id="useChatbot" checked><div><strong>Chatbot / platform</strong><span>Which AI platform produced the conversation.</span><div class="field" style="margin:8px 0 0"><select id="chatbot"><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Grok</option><option>Microsoft Copilot</option><option>Perplexity</option><option>Other / unknown</option></select></div></div></label>
+<label class="toggle"><input type="checkbox" id="useMaker" checked><div><strong>Tool and maker</strong><span>Platform and company or provider.</span><div class="field" style="margin:8px 0 0"><input id="maker" value="OpenAI" placeholder="e.g. Anthropic"></div></div></label>
+<label class="toggle"><input type="checkbox" id="useDate" checked><div><strong>Conversation date</strong><span>Date the interaction occurred, if known.</span><div class="field" style="margin:8px 0 0"><input id="date" type="date" value="2026-10-20"></div></div></label>
+<label class="toggle"><input type="checkbox" id="useAuthor"><div><strong>Human author</strong><span>Optional author attribution.</span><div class="field" style="margin:8px 0 0"><input id="author" placeholder="e.g. Jane Smith"></div></div></label>
+<label class="toggle"><input type="checkbox" id="useName" checked><div><strong>Citation name / conversation title</strong><span>A short, meaningful label for the interaction.</span><div class="field" style="margin:8px 0 0"><input id="name" placeholder="e.g. Explaining tariff effects on prices" value="Exploring an idea with AI"></div></div></label>
+<label class="toggle"><input type="checkbox" id="useAccessed"><div><strong>Accessed date</strong><span>Date you retrieved or reviewed the link.</span><div class="field" style="margin:8px 0 0"><input id="accessed" type="date" value="2026-10-20"></div></div></label>
+<label class="toggle"><input type="checkbox" id="useNumber"><div><strong>Citation number</strong><span>Useful for numbered in-text styles.</span><div class="field" style="margin:8px 0 0"><input id="number" type="number" min="1" value="1"></div></div></label>
+<label class="toggle"><input type="checkbox" id="useComments"><div><strong>Comments</strong><span>Short note about the contribution, up to 150 characters.</span><div class="field" style="margin:8px 0 0"><input id="comments" maxlength="150" placeholder="e.g. Used to brainstorm, then verified independently"><div class="hint" id="commentCount">0 / 150</div></div></div></label>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="field"><label for="model">Model / version <span class="hint">Optional, included when entered</span></label><input id="model" placeholder="e.g. GPT-5.6, if known"></div>
+<div class="field"><label for="revised">Human revision</label><select id="revised"><option value="Not specified">Not specified</option><option value="Yes">I edited or revised the output</option><option value="No">I used the output without revision</option></select></div>
+</div>
+<div class="actions"><span class="hint">No account required · local demo</span><button class="primary" id="build">Build citation ↗</button></div>
+</div></section>
+<section>
+<div class="panel">
+<div class="panelhead"><h2>Your citation</h2><span class="status"><span class="dot"></span> PREVIEW</span></div>
+<div class="panelbody">
+<div class="citationbox">
+<div class="citationhead"><div class="smallcaps">Reference-list citation</div><h3 id="previewName">Exploring an idea with AI</h3><p id="previewUrl">Paste a URL to add the source destination.</p></div>
+<div class="citationpart"><h4 id="styleLabel">APA 7th edition</h4><div class="cite" id="citation">Add a conversation link and choose your citation details, then select “Build citation.”</div><div class="mini-actions"><button id="copyCitation">Copy citation</button><button id="openLink">Open source link ↗</button></div></div>
+<div class="citationpart"><h4>In-text citation</h4><span class="inline" id="intext">—</span><div class="mini-actions"><button id="copyIntext">Copy in-text citation</button></div></div>
+</div>
+<div class="provenance"><h3>Provenance snapshot</h3><p>A small, honest record of what this citation can and cannot establish. This is the proposed enhancement beyond basic citation generation.</p><div class="pgrid"><div class="pitem"><label>Source URL</label><strong id="pUrl">Not provided</strong></div><div class="pitem"><label>Platform</label><strong id="pPlatform">User-selected</strong></div><div class="pitem"><label>Model / version</label><strong id="pModel">Not provided</strong></div><div class="pitem"><label>Conversation date</label><strong id="pDate">Not provided</strong></div><div class="pitem"><label>Metadata source</label><strong>User-entered</strong></div><div class="pitem"><label>Verification status</label><strong id="pStatus">Not checked</strong></div></div><div class="notice" id="notice">A URL alone does not prove the conversation's contents, model version, or date. Verify the record before citing it in scholarly work.</div><div class="mini-actions"><button id="export">Export provenance JSON</button><button id="copyRecord">Copy full record</button></div></div>
+</div></div>
+</section>
+</div>
+<footer class="footnote"><span>CitationAI · Link-first prototype inspired by the original workflow</span><span>Prototype only. Citation formats are illustrative and should be checked against official style guidance.</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);let built=null;
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function val(id){return $(id).value.trim()}
+function checked(id){return $(id).checked}
+function fmt(raw){if(!raw)return '';return new Date(raw+'T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}
+function org(){return checked('useMaker')?val('maker'):(checked('useChatbot')?val('chatbot'):'AI system')}
+function shortTitle(s){return s.length>45?s.slice(0,42).trimEnd()+'…':s}
+function citationData(){
+ const url=val('url'), style=val('style'), bot=checked('useChatbot')?val('chatbot'):'AI system', maker=org(), date=checked('useDate')?val('date'):'', name=checked('useName')?(val('name')||'Untitled AI conversation'):'AI conversation', author=checked('useAuthor')?val('author'):'', accessed=checked('useAccessed')?val('accessed'):'', number=checked('useNumber')?val('number'):'', comments=checked('useComments')?val('comments'):'', model=val('model'), revised=val('revised');
+ const year=date?date.slice(0,4):'n.d.', d=fmt(date)||'date not specified', access=fmt(accessed), modelLabel=model?'model '+model:'', dateISO=date?new Date(date+'T12:00:00'):null;
+ const apaDate=date?new Date(date+'T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'n.d.';
+ const mlaDate=date?new Date(date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).replace(/ /g,' '):'';
+ const mlaTitle='“'+name+'” prompt';
+ let reference='', intext='';
+ if(style==='MLA 9th'){
+   reference=mlaTitle+'. '+bot+(model?', model '+model:'')+(maker?', '+maker:'')+(date?', '+mlaDate:'')+(url?', '+url:'')+'.';
+   const t=shortTitle(name); intext='(“'+t+'”)';
+ } else if(style==='Harvard'){
+   reference=maker+' ('+year+') *'+name+'*. '+bot+(model?', '+model:'')+' [AI conversation].'+(url?' Available at: '+url+'.':'')+(accessed?' (Accessed: '+access+').':'');
+   intext='('+maker+', '+year+')';
+ } else if(style==='Chicago'){
+   reference='“'+name+'.” '+bot+(model?', model '+model:'')+' conversation. '+maker+(date?', '+d:'')+(url?', '+url:'')+'.'+(accessed?' Accessed '+access+'.':'');
+   intext='('+maker+(date?' '+year:'')+')';
+ } else if(style==='IEEE'){
+   reference='['+(number||'1')+'] '+maker+', “'+name+',” '+bot+(model?', model '+model:'')+(date?', '+new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')+'. [Online]. Available: '+(url||'[URL not provided]')+(access?'. [Accessed: '+new Date(accessed+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+']':'');
+   intext='['+(number||'1')+']';
+ } else {
+   reference=maker+'. ('+year+(date?', '+new Date(date+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'}):'')+'). *'+name+'* [AI conversation using '+bot+(model?', model '+model:'')+']. '+(url||'[URL not provided]')+'.'+(accessed?' Retrieved '+access+'.':'');
+   intext='('+maker+', '+year+')';
+ }
+ return {url,style,bot,maker,date,name,author,accessed,number,comments,model,revised,reference,intext,generatedAt:new Date().toISOString()};
+}
+function render(){
+ const data=citationData();$('previewName').textContent=data.name;$('previewUrl').textContent=data.url||'Paste a URL to add the source destination.';$('styleLabel').textContent=data.style+' · reference-list citation';
+ $('pUrl').textContent=data.url?data.url:'Not provided';$('pPlatform').textContent=data.bot;$('pModel').textContent=data.model||'Not provided';$('pDate').textContent=fmt(data.date)||'Not provided';$('commentCount').textContent=val('comments').length+' / 150';
+ if(built){$('citation').textContent=data.reference;$('intext').textContent=data.intext;$('pStatus').textContent='User-entered · not independently verified';$('notice').textContent='This record reflects the details entered by the user. The prototype has not fetched or verified the linked conversation, model version, or timestamp.'}
+ else {$('citation').textContent='Add a conversation link and choose your citation details, then select “Build citation.”';$('intext').textContent='—';$('pStatus').textContent='Not checked';}
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast('Copied.')).catch(()=>fallback(text));else fallback(text)}
+function fallback(text){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied.')}catch(e){toast('Copy unavailable. Select the text manually.')}ta.remove()}
+$('build').onclick=()=>{const url=val('url');if(!url){toast('Paste a conversation or artifact URL first.');$('url').focus();return}try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw Error();}catch(e){toast('Enter a valid http or https URL.');$('url').focus();return}built=true;render();toast('Citation built. Check the details before using it.');};
+['url','style','chatbot','maker','date','author','name','accessed','number','comments','model','revised', 'useChatbot','useMaker','useDate','useAuthor','useName','useAccessed','useNumber','useComments'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='chatbot'){const providers={'ChatGPT':'OpenAI','Claude':'Anthropic','Gemini':'Google','Grok':'xAI','Microsoft Copilot':'Microsoft','Perplexity':'Perplexity','Other / unknown':''};const oldAuto=new Set(['OpenAI','Anthropic','Google','xAI','Microsoft','Perplexity','']);if(oldAuto.has(val('maker')))$('maker').value=providers[val('chatbot')]||'';}if(built)render();else{$('previewName').textContent=checked('useName')?(val('name')||'AI conversation'):'AI conversation';$('previewUrl').textContent=val('url')||'Paste a URL to add the source destination.';$('pUrl').textContent=val('url')||'Not provided';$('pPlatform').textContent=checked('useChatbot')?val('chatbot'):'AI system';$('pModel').textContent=val('model')||'Not provided';$('pDate').textContent=checked('useDate')?(fmt(val('date'))||'Not provided'):'Not included';$('commentCount').textContent=val('comments').length+' / 150'}}));
+$('copyCitation').onclick=()=>{if(!built)return toast('Build the citation first.');copyText(citationData().reference)};
+$('copyIntext').onclick=()=>{if(!built)return toast('Build the citation first.');copyText(citationData().intext)};
+$('openLink').onclick=()=>{const u=val('url');if(!u)return toast('Add a source URL first.');try{const x=new URL(u);if(!['https:','http:'].includes(x.protocol))throw Error();window.open(x.href,'_blank','noopener,noreferrer')}catch(e){toast('Enter a valid http or https URL.')}};
+$('export').onclick=()=>{if(!built)return toast('Build the citation first.');const data={...citationData(),metadataSource:'User-entered',verificationStatus:'Not independently verified',notice:'Prototype does not fetch conversation contents or verify metadata.'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='citationai-provenance.json';a.click();URL.revokeObjectURL(a.href);toast('Provenance JSON exported.')};
+$('copyRecord').onclick=()=>{if(!built)return toast('Build the citation first.');copyText(JSON.stringify({...citationData(),verificationStatus:'Not independently verified'},null,2))};
+$('reset').onclick=()=>{if(!confirm('Reset the citation form?'))return;location.reload()};
+render();
+</script>
+</body></html>
